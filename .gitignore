@@ -10,9 +10,7 @@ build/
 
 moc_*
 ui_*
-qrc_*
 *.moc
-*.qrc
 *.qmake.stash
 *.qmake.cache
 

@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/Images"/>
+    <qresource prefix="/">
+        <file>Images/rachel-kelli-n7MMvJFAp8Q-unsplash.jpg</file>
+    </qresource>
+</RCC>
