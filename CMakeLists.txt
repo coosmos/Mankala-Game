@@ -20,6 +20,9 @@ qt_add_qml_module(appmancala-gui
         QML_FILES AboutPage.qml
         QML_FILES MainMenu.qml
         RESOURCES Resources.qrc
+        RESOURCES
+        QML_FILES GameBoard.qml
+
 )
 qt_add_resources(appmancala-gui
     PREFIX "/"

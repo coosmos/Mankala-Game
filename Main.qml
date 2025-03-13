@@ -65,4 +65,8 @@ Kirigami.ApplicationWindow {
         id:mainMenuPage
         MainMenu{}
     }
+    Component{
+        id:gameBoard
+        GameBoard{}
+    }
 }

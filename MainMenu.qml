@@ -113,8 +113,9 @@ Kirigami.Page {
                                 variantRepeater.itemAt(i).isSelected = false
                             }
                             isSelected = true
-                            gameModeList.visible = true
-                            gameModeList.y = y
+                            pageStack.replace(gameBoard)
+                            // gameModeList.visible = true
+                            // gameModeList.y = y
                         }
                     }
                 }
