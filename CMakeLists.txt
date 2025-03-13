@@ -22,6 +22,7 @@ qt_add_qml_module(appmancala-gui
         RESOURCES Resources.qrc
         RESOURCES
         QML_FILES GameBoard.qml
+        SOURCES backend.h backend.cpp
 
 )
 qt_add_resources(appmancala-gui

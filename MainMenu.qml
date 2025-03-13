@@ -189,8 +189,7 @@ Kirigami.Page {
                 }
             }
         }
-
-       // Click outside to close game modes to close the pop up
+        //click outside anywhere to exit the gamemode dialog box
         MouseArea {
             anchors.fill: parent
             enabled: gameModeList.visible

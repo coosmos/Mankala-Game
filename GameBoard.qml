@@ -9,6 +9,15 @@ Kirigami.Page {
     width: Screen.width
     height: Screen.height
 
+    // Connections to handle backend signals
+    Connections {
+        target: backend
+        function onBoardUpdated() {
+            console.info("Board updated from backend")
+            // This will trigger when the board state changes
+        }
+    }
+
     // Background image
     Image {
         id: backgroundImg
@@ -47,7 +56,7 @@ Kirigami.Page {
                 anchors.centerIn: parent
                 spacing: 5
                 Text {
-                    text: "0"
+                    text: "0"  // This would be bound to a score property in backend
                     font.pixelSize: 20
                     Layout.alignment: Qt.AlignHCenter
                 }
@@ -72,7 +81,7 @@ Kirigami.Page {
                 anchors.centerIn: parent
                 spacing: 5
                 Text {
-                    text: "0"
+                    text: "0"  // This would be bound to a score property in backend
                     font.pixelSize: 20
                     Layout.alignment: Qt.AlignHCenter
                 }
@@ -107,19 +116,20 @@ Kirigami.Page {
                         border.color: "#5D4037"
                         border.width: 2
 
-                        // Stones count
+                        // Stones count - now bound to backend
                         Text {
                             anchors.centerIn: parent
-                            text: "4"
+                            text: backend.getStoneCount(index)  // Using context property
                             color: "#FFFFFF"
                             font.pixelSize: parent.width * 0.3
                         }
+
                         MouseArea {
                             anchors.fill: parent
                             onClicked: {
-                                // Handle pit selection
+                                // Call backend function when pit is clicked
                                 console.info("Pit clicked:", index)
-
+                                backend.makeMove(index)
                             }
                         }
                     }
@@ -128,7 +138,6 @@ Kirigami.Page {
         }
     }
 
-    // Bottom menu buttons
     // Bottom menu buttons
     RowLayout {
         anchors {
@@ -161,27 +170,23 @@ Kirigami.Page {
 
                 onClicked: {
                     switch (modelData.text) {
-
                         case "Help":
                             console.info("Opening Help...")
-                            // Example: Open help dialog
                             pageStack.replace(instructionsPage)
                             break
                         case "Home":
                             console.info("Going Home...")
-                            // Example: Navigate back to the main menu
+
                             pageStack.replace(mainMenuPage)
                             break
                         case "Reset":
                             console.info("Resetting Game...")
-                            // Example: Reset the game state
-                           // resetGame()
+                            // Now properly connected to backend context property
+                            backend.resetBoard()
                             break
                     }
                 }
             }
         }
     }
-
-
 }
