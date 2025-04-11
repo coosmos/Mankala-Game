@@ -3,9 +3,9 @@ cmake_minimum_required(VERSION 3.16)
 project(mancala-gui VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
+find_package(MankalaEngine REQUIRED)
 find_package(Qt6 REQUIRED COMPONENTS Quick)
-
+find_package(KF6Kirigami2 REQUIRED)
 qt_standard_project_setup(REQUIRES 6.5)
 
 qt_add_executable(appmancala-gui
@@ -21,10 +21,13 @@ qt_add_qml_module(appmancala-gui
         QML_FILES MainMenu.qml
         RESOURCES Resources.qrc
         RESOURCES
-        QML_FILES GameBoard.qml
-        SOURCES backend.h backend.cpp
-        SOURCES MankalaEngineWrappers.h
-
+        QML_FILES
+        SOURCES Game.h Game.cpp MankalaEngineWrappers.h
+        QML_FILES BohenspielRules.qml
+        QML_FILES OwareRules.qml
+        QML_FILES GameBoardOware.qml
+        QML_FILES GameBoardBohenspiel.qml
+        QML_FILES GameOverPage.qml
 
 )
 qt_add_resources(appmancala-gui
@@ -46,6 +49,7 @@ set_target_properties(appmancala-gui PROPERTIES
 
 target_link_libraries(appmancala-gui
     PRIVATE Qt6::Quick
+     MankalaEngine::MankalaEngine
 )
 
 include(GNUInstallDirs)

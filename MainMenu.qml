@@ -67,10 +67,10 @@ Kirigami.Page {
                 Repeater {
                     id: variantRepeater
                     model: [
-                        { text: "Variant 1", icon: "games-config-custom" },
-                        { text: "Variant 2", icon: "games-highscores" },
-                        { text: "Variant 3", icon: "games-difficult" },
-                        { text: "Practice Mode", icon: "games-hint" }
+                        { text: "Bohenspiel", icon: "games-config-custom" },
+                        { text: "Oware", icon: "games-highscores" },
+                        { text: "Kalah", icon: "games-difficult" },
+                        { text: "Palanghulli", icon: "games-hint" }
                     ]
 
                     delegate: Button {
@@ -113,7 +113,24 @@ Kirigami.Page {
                                 variantRepeater.itemAt(i).isSelected = false
                             }
                             isSelected = true
-                            pageStack.replace(gameBoard)
+                            switch(modelData.text){
+                            case "Bohenspiel":
+                                 pageStack.replace(bohenspielRules)
+                                console.info("variant Bohenspiel selected");
+                                break;
+                            case "Oware":
+                                  pageStack.replace(owareRules); // Replace with actual path
+                                 break;
+                            case "Kalah":
+                                        // pageStack.replace("qrc:/KalahRules.qml"); // Uncomment when ready
+                                 console.log("Kalah rules page not yet implemented");
+                                 break;
+                             case "Palanghulli":
+                                        // pageStack.replace("qrc:/PalanghulliRules.qml"); // Uncomment when ready
+                                console.log("Palanghulli rules page not yet implemented");
+                                break;
+                            }
+
                             // gameModeList.visible = true
                             // gameModeList.y = y
                         }
@@ -189,7 +206,8 @@ Kirigami.Page {
                 }
             }
         }
-        //click outside anywhere to exit the gamemode dialog box
+
+       // Click outside to close game modes to close the pop up
         MouseArea {
             anchors.fill: parent
             enabled: gameModeList.visible

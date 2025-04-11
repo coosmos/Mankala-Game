@@ -9,6 +9,17 @@ Kirigami.ApplicationWindow {
     width: Screen.width
     height: Screen.height
     pageStack.initialPage: landingPage
+    globalDrawer: Kirigami.GlobalDrawer {
+        isMenu: true
+        actions: [
+            Kirigami.Action {
+                text: i18n("Quit")
+                icon.name: "application-exit-symbolic"
+                shortcut: StandardKey.Quit
+                onTriggered: Qt.quit()
+            }
+        ]
+    }
 
     Component {
         id: landingPage
@@ -50,7 +61,7 @@ Kirigami.ApplicationWindow {
                     height: 40
                     anchors.horizontalCenter: parent.horizontalCenter
                     onClicked: {
-                        pageStack.replace(instructionsPage)
+                        pageStack.replace(mainMenuPage)
                     }
                 }
             }
@@ -58,15 +69,28 @@ Kirigami.ApplicationWindow {
     }
 
     Component {
-        id: instructionsPage
-        AboutPage{}
+        id: bohenspielRules
+        BohenspielRules{}
+    }
+    Component {
+        id: owareRules
+        OwareRules{}
     }
     Component{
         id:mainMenuPage
         MainMenu{}
     }
     Component{
-        id:gameBoard
-        GameBoard{}
+        id:gamePage2
+        GameBoardOware{}
     }
+    Component{
+        id:gamePage3
+        GameBoardBohenspiel{}
+    }
+    Component{
+        id:gameOver
+        GameOverPage{}
+    }
+
 }
