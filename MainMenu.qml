@@ -77,7 +77,7 @@ Kirigami.Page {
 
                     Repeater {
                         id: variantRepeater
-                        model: [
+                        model: [                            //TODO: Description can be added.
                             { text: "Bohenspiel" },
                             { text: "Oware" },
                             { text: "Kalah" },
@@ -116,7 +116,7 @@ Kirigami.Page {
                             ]
 
                             banner {
-                                source: "qrc:/Images/mancala_board.webp"
+                                source: "qrc:/Images/mancala_board.webp" //Placeholder for now. TODO: Need unique image for each variant
                                 title: modelData.text
                                 titleAlignment: Qt.AlignLeft | Qt.AlignBottom
                             }
