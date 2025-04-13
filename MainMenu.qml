@@ -64,75 +64,69 @@ Kirigami.Page {
                     font.bold: true
                     color: "black"
                 }
-                Repeater {
-                    id: variantRepeater
-                    model: [
-                        { text: "Bohenspiel", icon: "games-config-custom" },
-                        { text: "Oware", icon: "games-highscores" },
-                        { text: "Kalah", icon: "games-difficult" },
-                        { text: "Palanghulli", icon: "games-hint" }
-                    ]
+                Flow {
+                    id: variantFlow
+                    anchors {
+                        top: parent.top
+                        left: parent.left
+                        right: parent.right
+                        margins: 40
+                    }
+                    spacing: 20
+                    width: parent.width
 
-                    delegate: Button {
-                        id: variantButton
-                        Layout.fillWidth: true
-                        Layout.preferredHeight: 60
-                        property bool isSelected: false
+                    Repeater {
+                        id: variantRepeater
+                        model: [
+                            { text: "Bohenspiel" },
+                            { text: "Oware" },
+                            { text: "Kalah" },
+                            { text: "Palanghulli"}
+                        ]
 
-                        background: Rectangle {
-                            color: parent.hovered || parent.isSelected ? "#f0f0f0" : "#ffffff"
-                            radius: 8
-                            border.color: parent.isSelected ? Material.accent : "#dddddd"
-                            border.width: parent.isSelected ? 2 : 1
-                        }
+                        delegate: Kirigami.Card {
+                            width: parent.width / 2 - 30 // Two cards per row with spacing
+                            height: 160
 
-                        contentItem: RowLayout {
-                            spacing: 15
-                            Kirigami.Icon {
-                                Layout.preferredWidth: 24
-                                Layout.preferredHeight: 24
-                                source: modelData.icon
+                            actions: [
+                                Kirigami.Action {
+                                    text: qsTr("Play " + modelData.text)
+                                    icon.name: modelData.icon
+                                    onTriggered: {
+                                        switch (modelData.text) {
+                                        case "Bohenspiel":
+                                            pageStack.replace(bohenspielRules)
+                                            console.info("Bohenspiel selected")
+                                            break
+                                        case "Oware":
+                                            pageStack.replace(owareRules)
+                                            console.info("Oware selected")
+                                            break
+                                        case "Kalah":
+                                            console.info("Kalah selected")
+                                            // pageStack.replace(kalahRules) // Uncomment when ready
+                                            break
+                                        case "Palanghulli":
+                                            console.info("Palanghulli selected")
+                                            // pageStack.replace(palanghulliRules) // Uncomment when ready
+                                            break
+                                        }
+                                    }
+                                }
+                            ]
+
+                            banner {
+                                source: "qrc:/Images/mancala_board.webp"
+                                title: modelData.text
+                                titleAlignment: Qt.AlignLeft | Qt.AlignBottom
                             }
-                            Label {
-                                text: modelData.text
-                                font.pixelSize: 16
+
+                            contentItem: Label {
+                                wrapMode: Text.WordWrap
+                                text: modelData.description
+                                font.pixelSize: 14
                                 color: "black"
                             }
-                            Item { Layout.fillWidth: true }
-                            Kirigami.Icon {
-                                Layout.preferredWidth: 16
-                                Layout.preferredHeight: 16
-                                source: "go-next"
-                                visible: !parent.parent.isSelected
-                            }
-                        }
-
-                        onClicked: {
-                            // Deselect all other buttons and so that particular button  is only selected after
-                            for (let i = 0; i < variantRepeater.count; i++) {
-                                variantRepeater.itemAt(i).isSelected = false
-                            }
-                            isSelected = true
-                            switch(modelData.text){
-                            case "Bohenspiel":
-                                 pageStack.replace(bohenspielRules)
-                                console.info("variant Bohenspiel selected");
-                                break;
-                            case "Oware":
-                                  pageStack.replace(owareRules); // Replace with actual path
-                                 break;
-                            case "Kalah":
-                                        // pageStack.replace("qrc:/KalahRules.qml"); // Uncomment when ready
-                                 console.log("Kalah rules page not yet implemented");
-                                 break;
-                             case "Palanghulli":
-                                        // pageStack.replace("qrc:/PalanghulliRules.qml"); // Uncomment when ready
-                                console.log("Palanghulli rules page not yet implemented");
-                                break;
-                            }
-
-                            // gameModeList.visible = true
-                            // gameModeList.y = y
                         }
                     }
                 }

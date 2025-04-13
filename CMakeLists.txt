@@ -33,6 +33,7 @@ qt_add_qml_module(appmancala-gui
 qt_add_resources(appmancala-gui
     PREFIX "/"
     FILES Images/rachel-kelli-n7MMvJFAp8Q-unsplash.jpg
+    FILES Images/mancala_board.webp
 
 )
 

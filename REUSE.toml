@@ -1,0 +1,5 @@
+[[annotations]]
+path = "Images/mancala_board.webp"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2019 Levi Clancy"
+SPDX-License-Identifier = "CC0 1.0"
